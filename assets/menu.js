@@ -38,7 +38,7 @@ document.head.appendChild(st);
 var langs=[].slice.call(nav.querySelectorAll('a.lang')),first=langs[0];
 var bar=document.createElement('div');bar.className='mm-bar';
 bar.innerHTML=(S?'<button type="button" class="mm-s" aria-label="'+S.getAttribute('aria-label')+'">'+IC.s+'</button>':'')+
- '<a class="mm-w" href="'+((document.querySelector('a.wa')||{}).href||'https://wa.me/905323431512')+'" rel="noopener" aria-label="WhatsApp">'+IC.w+'</a>'+
+
  (langs.length?'<span class="mm-lw"><button type="button" class="mm-lb" aria-haspopup="true" aria-expanded="false" aria-label="Language">'+(AR?'AR':RU?'RU':EN?'EN':'TR')+'<i></i></button><span class="mm-ld" role="menu"></span></span>':'')+
  '<button type="button" class="mm-open" aria-label="'+T.menu+'" aria-expanded="false">'+IC.m+'</button>';
 nav.parentNode.insertBefore(bar,nav.nextSibling);

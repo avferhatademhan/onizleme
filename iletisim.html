@@ -204,7 +204,7 @@ footer .fc{margin-top:18px;font-family:var(--sans);font-size:15px;line-height:1.
 <script>document.getElementById('mf').addEventListener('submit',function(e){e.preventDefault();var f=e.target;if(!f.ad.value.trim()||!f.ile.value.trim()||!f.msg.value.trim()){f.reportValidity&&f.reportValidity();return}var b='Ad: '+f.ad.value.trim()+'\nİletişim: '+f.ile.value.trim()+'\nKonu: '+f.konu.value+'\n\n'+f.msg.value.trim();location.href='mailto:?subject='+encodeURIComponent('Randevu talebi – '+f.konu.value)+'&body='+encodeURIComponent(b)});</script>
 <p>Yazılar için <a href="yazilar.html">bütün yazılar</a> sayfasına bakabilirsiniz.</p>
 </div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Attorney", "name": "Av. Ferhat Ademhan", "telephone": "+905323431512", "memberOf": {"@type": "Organization", "name": "İstanbul Barosu"}, "address": {"@type": "PostalAddress", "streetAddress": "Rasimpaşa Mah. Duatepe Sk. No:42/6", "addressLocality": "Kadıköy", "addressRegion": "İstanbul", "addressCountry": "TR"}, "areaServed": "TR"}</script></main>
-<a class="wa" href="https://wa.me/905323431512" rel="noopener">WhatsApp</a>
+
 <footer>
   <div class="wrap">
     <div class="fgrid">
@@ -218,7 +218,6 @@ footer .fc{margin-top:18px;font-family:var(--sans);font-size:15px;line-height:1.
   </div>
 </footer>
 <script src="assets/arama.js" defer></script>
-<style>.wa{transition:opacity .3s,transform .3s}.wa.wa-off{opacity:0;transform:translateY(16px);pointer-events:none}</style><script>(function(){var f=document.querySelector(".wa"),h=document.querySelector(".hero")||document.querySelector('.cta a[href*="wa.me"]');if(!f||!h||!("IntersectionObserver" in window))return;f.classList.add("wa-off");new IntersectionObserver(function(e){f.classList.toggle("wa-off",e[0].isIntersecting)}).observe(h)})();</script>
 <script src="assets/menu.js" defer></script>
 </body>
 </html>
