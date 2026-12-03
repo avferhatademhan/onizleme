@@ -2,7 +2,7 @@
 var nav=document.querySelector('nav.pill');if(!nav)return;
 var LG=(document.documentElement.lang||'tr').slice(0,2),EN=LG==='en',RU=LG==='ru',AR=LG==='ar';
 var S=nav.querySelector('.srch'),P=S?S.getAttribute('data-p')||'':'';
-var T=AR?{menu:'القائمة',close:'إغلاق',cta:'استشارة',tools:'',calc:[]}:RU?{menu:'Меню',close:'Закрыть',cta:'Консультация',tools:'',calc:[]}:EN?{menu:'Menu',close:'Close',cta:'Book a consultation',tools:'',calc:[]}:{menu:'Menü',close:'Kapat',cta:'Randevu al',tools:'Hesaplama araçları',calc:[['kidem-tazminati.html#hesapla','Kıdem ve ihbar tazminatı hesaplama'],['infaz-hesaplama.html#hesapla','İnfaz (yatar) hesaplama']]};
+var T=AR?{menu:'القائمة',close:'إغلاق',cta:'التواصل',tools:'',calc:[]}:RU?{menu:'Меню',close:'Закрыть',cta:'Контакты',tools:'',calc:[]}:EN?{menu:'Menu',close:'Close',cta:'Contact',tools:'',calc:[]}:{menu:'Menü',close:'Kapat',cta:'İletişim',tools:'Hesaplama araçları',calc:[['kidem-tazminati.html#hesapla','Kıdem ve ihbar tazminatı hesaplama'],['infaz-hesaplama.html#hesapla','İnfaz (yatar) hesaplama']]};
 var IC={s:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
 m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
 x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
