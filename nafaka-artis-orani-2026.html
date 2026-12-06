@@ -71,6 +71,35 @@ h2{scroll-margin-top:20px}
 <p class="crumb"><a href="index.html">Ana sayfa</a> › <a href="aile-hukuku.html">Aile</a></p>
 <p class="meta">Av. Ferhat Ademhan · 30 Kasım 2026 · Okuma süresi 7 dakika</p>
 <div class="short"><b>Kısa cevap</b>Kanunda her yıl uygulanacak sabit bir nafaka artış oranı yoktur. Mahkeme, nafakanın gelecek yıllarda hangi oranda artırılacağını kararında belirtebilir; uygulamada çoğunlukla TÜİK’in açıkladığı yıllık TÜFE veya Yİ-ÜFE değişim oranı esas alınır. Örneğin Aralık 2025’te yıllık TÜFE %30,89, Yİ-ÜFE %27,67 olarak açıklanmıştır. Kararda artış hükmü yoksa, nafakanın artırılması için ayrıca nafaka artırım davası açılması gerekir.</div>
+<section class="oc" id="hesapla" aria-labelledby="nfc-h">
+<style>
+.oc{background:var(--white);border:1px solid var(--line);padding:28px 30px 30px;margin:0 0 40px;box-shadow:0 10px 30px rgba(23,51,58,.06)}
+.oc h2{font-family:var(--serif);font-size:30px;line-height:1.15;margin:0 0 6px;color:var(--head)}
+.oc .oc-sub{color:var(--muted);font-size:15px;margin:0 0 20px}
+.oc .oc-g{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.oc label{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.oc input,.oc select{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:0}
+.oc input:focus,.oc select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.oc button{margin-top:18px;background:var(--head);color:#fff;border:0;padding:14px 26px;font:inherit;font-size:15px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-radius:999px}
+.oc .oc-out{margin-top:22px;display:none;font-size:17px;line-height:1.6}
+.oc .oc-out.on{display:block}
+.oc .oc-out b{font-size:22px;color:var(--head)}
+.oc .oc-note{font-size:13px;color:var(--muted);margin:14px 0 0}
+@media(max-width:640px){.oc{padding:22px 18px}.oc .oc-g{grid-template-columns:1fr}.oc h2{font-size:25px}}
+</style>
+<h2 id="nfc-h">Nafaka artış hesaplama</h2>
+<p class="oc-sub">Mevcut nafakayı girin ve mahkeme kararında yazan endeksi seçin; artıştan sonraki tutar hesaplanır.</p>
+<div class="oc-g">
+<div><label for="nfc-k">Mevcut aylık nafaka (TL)</label><input id="nfc-k" inputmode="decimal" placeholder="Örn. 7.500"></div>
+<div><label for="nfc-a">Karardaki artış ölçütü (Aralık 2025 verisi)</label><select id="nfc-a">
+<option value="30.89">TÜFE yıllık değişim – %30,89</option><option value="34.88">TÜFE on iki aylık ortalama – %34,88</option><option value="27.67">Yİ-ÜFE yıllık değişim – %27,67</option><option value="25.36">Yİ-ÜFE on iki aylık ortalama – %25,36</option><option value="x">Başka bir oran gireceğim</option></select></div>
+<div id="nfc-xw" style="display:none"><label for="nfc-x">Oran (%)</label><input id="nfc-x" inputmode="decimal" placeholder="Örn. 31,13"></div>
+</div>
+<button type="button" id="nfc-b">Hesapla</button>
+<div class="oc-out" id="nfc-o" aria-live="polite"></div>
+<p class="oc-note">Seçenekler, artış tarihi ocak ayı olan kararlar içindir. Artış tarihi başka bir aydaysa o ay için TÜİK’in açıkladığı oranı “başka bir oran” seçeneğiyle girin. Kararda artış hükmü yoksa nafaka kendiliğinden artmaz. Bu hesaplama genel bilgilendirme amaçlıdır; resmî ve bağlayıcı hesap yerine geçmez.</p>
+<script>(function(){function f(n){return n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL'}function p(v){return parseFloat(String(v).replace(/\./g,'').replace(',','.'))}var s=document.getElementById('nfc-a'),xw=document.getElementById('nfc-xw');s.addEventListener('change',function(){xw.style.display=s.value==='x'?'block':'none'});document.getElementById('nfc-b').addEventListener('click',function(){var k=p(document.getElementById('nfc-k').value),r=s.value==='x'?p(document.getElementById('nfc-x').value):parseFloat(s.value),o=document.getElementById('nfc-o');o.className='oc-out on';if(!(k>0)){o.textContent='Lütfen mevcut nafaka tutarını girin.';return}if(!(r>=0)){o.textContent='Lütfen artış oranını girin.';return}var a=k*r/100;o.innerHTML='Artıştan sonraki aylık nafaka: <b>'+f(k+a)+'</b><br>Artış tutarı: '+f(a)+' (yüzde '+String(r.toFixed(2)).replace('.',',')+')'})})();</script>
+</section>
 <nav class="toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Artış oranını belirleyen karardır</a></li><li><a href="#b2">2026 için kullanılan oranlar</a></li><li><a href="#b3">Örnek hesaplama</a></li><li><a href="#b4">Kararda artış hükmü yoksa: nafaka artırım davası</a></li><li><a href="#b5">Nafakanın azaltılması veya kaldırılması</a></li><li><a href="#b6">Artış icra takibiyle nasıl istenir?</a></li><li><a href="#b7">Nafaka ödenmezse</a></li><li><a href="#b8">Hangi nafaka türlerinde artış istenir?</a></li><li><a href="#b9">Artırım davasında mahkeme neye bakar?</a></li><li><a href="#b10">Yıl içinde güncel oranlar</a></li><li><a href="#b11">Kararda yazan ifadeye göre hangi oran?</a></li><li><a href="#b12">Geçmiş yılların farkı istenebilir mi?</a></li><li><a href="#b13">Artırım davasını ne zaman açmak anlamlıdır?</a></li><li><a href="#b14">Örnek durumlar</a></li><li><a href="#b15">Yeni kararda endeks hükmü nasıl yazdırılmalı?</a></li><li><a href="#b16">Sık sorulan sorular</a></li></ol></nav>
 <h2 id="b1">Artış oranını belirleyen karardır</h2>
 <p>Hakim, iştirak veya yoksulluk nafakasına hükmederken tarafların istemi üzerine nafakanın her yıl belirli bir endeks oranında artırılmasına karar verebilir. Bu durumda alacaklı, her yıl yeni bir dava açmadan artışı icra takibiyle isteyebilir. Kararda hangi endeksin (TÜFE, Yİ-ÜFE veya ÜFE) ve hangi dönemin esas alınacağı yazıyorsa, hesaplama yalnızca o endeksle yapılır.</p>
