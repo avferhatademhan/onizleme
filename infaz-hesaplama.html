@@ -153,9 +153,12 @@ $('ifc-f').addEventListener('submit',function(ev){ev.preventDefault();
  var ST=D($('if-st').value),DT=D($('if-dt').value),GT=D($('if-gt').value),mh=iv('if-mh');
  if(isNaN(mh)){err.textContent='Mahsup gününü sayı olarak girin.';return;}
  if(suc==='devlet'||(suc==='teror'&&tur!=='s')){err.textContent='Bu suç ve ceza türünde koşullu salıverilme özel kurallara bağlıdır, bazı hâllerde hiç uygulanmaz. Bu hesaplayıcı bu durumda sonuç vermez; dosyanın bir avukatla incelenmesi gerekir.';return;}
+ if(DT>=ST){err.textContent='Doğum tarihi suç tarihinden önce olmalıdır.';return;}
+ if(GT<ST){err.textContent='Cezaevine giriş tarihi suç tarihinden önce olamaz.';return;}
  var cocuk=(addY(DT,18)>ST);
  var r=R[suc],ratio=cocuk?r[4]:r[0],notes=[];
- var pre2014=ST<D('2014-06-28'),pre2020=ST<=D('2020-03-30'),pre2023=ST<=D('2023-07-31'),post2025=ST>D('2025-06-04');
+ var pre2014=ST<D('2014-06-28'),pre2020=ST<=D('2020-03-30'),pre2023=ST<=D('2023-07-31'),post2025=ST>=D('2025-06-04');
+ if(ST.getTime()===D('2025-06-04').getTime())notes.push('Suç tarihi, 7550 sayılı Kanun’un yayımlandığı 4 Haziran 2025’tir. Hesapta yeni kural (denetimli serbestlikten önce cezanın onda birinin, en az beş günün infaz kurumunda geçirilmesi) uygulandı; yürürlük günü işlenen suçlarda uygulanacak kural dosyada ayrıca değerlendirilmelidir.');
  if(pre2014&&['c1021','c1022','c103','c1041','c10423','c105','u188'].indexOf(suc)>-1&&!cocuk){ratio=2/3;notes.push('Suç 28.06.2014’ten önce işlendiği için bu suçlarda koşullu salıverilme oranı üçte iki uygulandı (geçici madde 9/4).');}
  var total,ks;
  if(tur==='s'){var y=iv('if-y'),a=iv('if-ay'),g=iv('if-g');if(isNaN(y)||isNaN(a)||isNaN(g)||y+a+g===0){err.textContent='Ceza süresini yıl, ay ve gün olarak girin.';return;}
@@ -164,6 +167,7 @@ $('ifc-f').addEventListener('submit',function(ev){ev.preventDefault();
   ks=Math.floor(total*ratio);}
  else{var yrs=tur==='a'?30:24;if(suc==='orgut'&&!cocuk)yrs=tur==='a'?36:30;if(tk>=1&&!cocuk)yrs=tur==='a'?39:33;ks=Math.round((addY(GT,yrs)-GT)/864e5);total=null;ratio=null;}
  // credited days: under-15 (107/5, excluded offences aside) counts double; pre-2020 offences: under 15 x3, under 18 x2 (gecici 6/4)
+ if(total!==null&&mh>=total){err.textContent='Mahsup edilecek süre cezanın tamamını karşılıyor ya da aşıyor; bu durumda infaz edilecek süre kalmaz ve tarih hesabı yapılmaz.';return;}
  var need=ks-mh,day=new Date(GT.getTime()),cred=0,n=0,b15=addY(DT,15),b18=addY(DT,18);
  if(need<0)need=0;
  while(cred<need&&n<40000){var c=1;if(pre2020){c=day<b15?3:(day<b18?2:1);}else if(!r[5]&&day<b15){c=2;}cred+=c;day=add(day,1);n++;}

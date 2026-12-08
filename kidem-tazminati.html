@@ -129,8 +129,8 @@ function netOf(G,m){var sgk=Math.min(G,SGK_TAVAN)*.15,mat=G-Math.min(G,SGK_TAVAN
  var gv=tax(mat*m)-tax(mat*(m-1)),mwm=MW*.85,ex=tax(mwm*m)-tax(mwm*(m-1));gv=Math.max(0,gv-ex);
  var dv=Math.max(0,G*DV-MW*DV);return G-sgk-gv-dv;}
 function grossOf(N,m){var lo=N,hi=N*3;for(var i=0;i<80;i++){var mid=(lo+hi)/2;if(netOf(mid,m)<N)lo=mid;else hi=mid;}return (lo+hi)/2;}
-function span(a,b){var e=new Date(b.getTime());e.setDate(e.getDate()+1);var y=e.getFullYear()-a.getFullYear(),mo=e.getMonth()-a.getMonth(),d=e.getDate()-a.getDate();
- if(d<0){mo--;var pm=new Date(e.getFullYear(),e.getMonth(),0).getDate();d+=pm;}if(mo<0){y--;mo+=12;}return [y,mo,d];}
+function addM(d,n){var x=new Date(d.getFullYear(),d.getMonth()+n,1),l=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(d.getDate(),l));return x;}
+function span(a,b){var e=new Date(b.getTime());e.setDate(e.getDate()+1);var m=(e.getFullYear()-a.getFullYear())*12+e.getMonth()-a.getMonth();if(addM(a,m)>e)m--;var d=Math.round((e-addM(a,m))/864e5);return [Math.floor(m/12),m%12,d];}
 document.getElementById('khc-f').addEventListener('submit',function(ev){ev.preventDefault();
  var err=document.getElementById('kc-err'),res=document.getElementById('kc-res');err.textContent='';res.className='kc-out';
  var a=document.getElementById('kc-in').value,b=document.getElementById('kc-out').value;
@@ -160,7 +160,9 @@ document.getElementById('khc-f').addEventListener('submit',function(ev){ev.preve
  if(ihOn){h+='<tr><td>İhbar süresi</td><td>'+ihGun+' gün ('+(ihGun/7)+' hafta)</td></tr><tr><td>İhbar tazminatı (brüt)</td><td>'+tl(ih)+'</td></tr><tr><td>Gelir vergisi</td><td>−'+tl(ihgv)+'</td></tr><tr><td>Damga vergisi (binde 7,59)</td><td>−'+tl(ihdv)+'</td></tr><tr class="kc-t"><td>Net ihbar tazminatı</td><td>'+tl(ihnet)+'</td></tr>';}
  h+='<tr class="kc-t"><td>Toplam net</td><td>'+tl(knet+ihnet)+'</td></tr></tbody></table>';
  if(base>T[1]&&Y>=1)notes.push('Giydirilmiş ücretiniz tavanı aştığı için kıdem tazminatı tavan üzerinden hesaplandı. Tavan, iş sözleşmesinin sona erdiği tarihteki tutardır.');
- if(yr!==2026&&ihOn)notes.push('İhbar tazminatının gelir vergisi 2026 tarifesiyle hesaplandı; '+yr+' yılı çıkışlarında o yılın tarifesi uygulanır ve sonuç biraz değişebilir.');
+ var netMod=document.getElementById('kc-type').value==='n';
+ if(yr!==2026&&(ihOn||netMod))notes.push('Netten brüte çevirme ve ihbar tazminatının gelir vergisi 2026 yılının asgari ücret, vergi dilimi ve prim tavanıyla hesaplandı; '+yr+' yılı çıkışlarında o yılın değerleri uygulanır ve sonuç değişir. '+yr+' yılı için brüt ücreti doğrudan girmeniz daha doğru sonuç verir.');
+ if(yr>2026)notes.push(yr+' yılının kıdem tazminatı tavanı henüz açıklanmadı; hesapta bilinen son tavan (2026 Temmuz–Aralık dönemi) kullanıldı. Tavan açıklandığında sonuç değişecektir.');
  if(Y<1)notes.push('Kıdem tazminatı için aynı işverene bağlı en az bir yıl çalışma gerekir.');
  notes.push('Kıdem tazminatı her fesihte doğmaz: işveren feshi (ahlak ve iyi niyete aykırılık hâlleri hariç), işçinin haklı nedenle feshi, emeklilik, askerlik, kadın işçinin evlilikten itibaren bir yıl içinde ayrılması ve ölüm hâllerinde ödenir. İstifada kural olarak ödenmez.');
  h+='<p class="kc-sum">Sonuç bilgilendirme amaçlı bir tahmindir; bordro, işyeri uygulaması ve sözleşmedeki farklı ihbar süreleri sonucu değiştirebilir. Ödenmeyen tazminat için dava açmadan önce arabulucuya başvurmak zorunludur.</p>';

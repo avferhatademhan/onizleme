@@ -130,26 +130,28 @@ function c81(t,c){var tb=[[D(2002,5,23),50,55],[D(2005,5,23),52,56],[D(2008,5,23
 f.addEventListener('submit',function(ev){ev.preventDefault();
  var er=document.getElementById('em-err'),out=document.getElementById('em-out');er.textContent='';out.className='kc-out';out.innerHTML='';
  var c=document.getElementById('em-cin').value,b=P(document.getElementById('em-dog').value),g=P(document.getElementById('em-gir').value);
- var pr=parseInt((document.getElementById('em-prim').value||'').replace(/\D/g,''),10),cal=document.getElementById('em-calis').value=='1';
+ var prs=(document.getElementById('em-prim').value||'').trim().replace(/\s/g,''),pr=/^\d{1,3}(\.\d{3})*$|^\d+$/.test(prs)?parseInt(prs.replace(/\./g,''),10):NaN,cal=document.getElementById('em-calis').value=='1';
  if(!b||!g){er.textContent='Doğum tarihini ve ilk sigorta giriş tarihini girin.';return;}
- if(isNaN(pr)){er.textContent='Prim gün sayısını girin.';return;}
+ if(isNaN(pr)){er.textContent='Prim gün sayısını sıfır ya da pozitif tam sayı olarak girin (örnek: 4500).';return;}
  if(g>BUG){er.textContent='İlk giriş tarihi bugünden sonra olamaz.';return;}
  if(g<=b){er.textContent='İlk giriş tarihi doğum tarihinden sonra olmalı.';return;}
  var uy=[],tah=false;
+ var gs=(g>=D(1981,4,1)&&g<aY(b,18))?aY(b,18):g;
+ if(gs>g)uy.push('İlk giriş 18 yaşından önce olduğu için sigortalılık süresi 18 yaşın doldurulduğu tarihten başlatıldı (1 Nisan 1981 ve sonrasındaki girişler için kural budur); 18 yaşından önce ödenen primler prim gününe dâhildir. Kademe ve grup ilk giriş tarihine göre belirlendi.');
  if(pr>Math.ceil((BUG-g)/864e5)+31)uy.push('Girdiğiniz prim günü, ilk girişten bu yana geçen takvim gününden fazla görünüyor; hizmet dökümünü kontrol edin.');
  if(yas(b,g)<15)uy.push('İlk giriş 15 yaşından önce görünüyor. 18 yaşından önceki bazı sürelerin sigortalılık başlangıcı sayılmasında özel kurallar vardır; SGK kaydındaki tarihi esas alın.');
  function pd(n){if(pr>=n){tah=true;return {d:aD(BUG,-Math.round((pr-n)*365.25/360)),ok:1};}if(!cal)return {d:null,ok:0};return {d:aD(BUG,Math.ceil((n-pr)*365.25/360)),ok:0};}
  var yollar=[],kidem=null,grup,gtx;
  if(g<=D(1999,9,8)){grup=1;gtx='8 Eylül 1999 ve öncesi (EYT kapsamı)';
   var tb=G81B[c],pn=5975;for(var i=0;i<tb.length;i++){if(g<=sYMD(R0,tb[i][0],tb[i][1],tb[i][2])){pn=tb[i][3];break;}}
-  var sy=c=='K'?20:25,p1=pd(pn),s1=aY(g,sy);
+  var sy=c=='K'?20:25,p1=pd(pn),s1=aY(gs,sy);
   yollar.push({ad:'Tam emeklilik (EYT, yaş şartı yok)',sart:sy+' yıl sigortalılık + '+pn.toLocaleString('tr-TR')+' prim günü',t:mx([s1,p1.d]),det:[['Sigortalılık süresi '+sy+' yıl',s1],[pn.toLocaleString('tr-TR')+' prim günü',p1.d]]});
-  var p2=pd(3600),s2=aY(g,15),ba=c=='K'?50:55,t0=mx([s2,p2.d,aY(b,ba)]),ry=null,r2=null;
+  var p2=pd(3600),s2=aY(gs,15),ba=c=='K'?50:55,t0=mx([s2,p2.d,aY(b,ba)]),ry=null,r2=null;
   if(t0){ry=(c=='K'&&g<=D(1981,9,8))||(c=='E'&&g<=D(1976,9,8))?ba:c81(t0,c);r2=mx([t0,aY(b,ry)]);}
   yollar.push({ad:'Yaştan (kısmi) emeklilik',sart:'15 yıl sigortalılık + 3.600 prim günü + '+(ry||'—')+' yaş',t:r2,det:[['Sigortalılık süresi 15 yıl',s2],['3.600 prim günü',p2.d],[(ry||'—')+' yaş',ry?aY(b,ry):null]]});
   kidem=mx([s2,p2.d]);
  }else if(g<=D(2008,4,30)){grup=2;gtx='9 Eylül 1999 – 30 Nisan 2008';
-  var a=c=='K'?58:60,ya=aY(b,a),p7=pd(7000),p45=pd(4500),s25=aY(g,25);
+  var a=c=='K'?58:60,ya=aY(b,a),p7=pd(7000),p45=pd(4500),s25=aY(gs,25);
   yollar.push({ad:'Tam emeklilik',sart:a+' yaş + 7.000 prim günü',t:mx([ya,p7.d]),det:[[a+' yaş',ya],['7.000 prim günü',p7.d]]});
   yollar.push({ad:'Yaştan emeklilik',sart:a+' yaş + 25 yıl sigortalılık + 4.500 prim günü',t:mx([ya,s25,p45.d]),det:[[a+' yaş',ya],['Sigortalılık süresi 25 yıl',s25],['4.500 prim günü',p45.d]]});
   var k1=mx([s25,p45.d]),k2=p7.d;kidem=(k1&&k2)?(k1<k2?k1:k2):(k1||k2);
@@ -206,7 +208,7 @@ t.addEventListener('input',function(e){if(!(e.inputType||'').match(/^delete/)){v
 <p>Yaştan emeklilik yolunda yaşlara üç yıl eklenir (65’i geçmemek üzere) ve 5.400 gün aranır. 5.400 gün, 2008 – 2015 arasında ilk defa sigortalı olanlar için giriş yılına göre 4.600 günden başlayarak her yıl 100 gün artar; 2016 ve sonrası girişlilerde 5.400 gündür. Örneğin 2012’de ilk kez sigortalı olan bir kadın için yaştan emeklilikte 5.000 gün yeterlidir.</p>
 <h2 id="b6">Prim günü ve giriş tarihi nereden öğrenilir?</h2>
 <p>İlk giriş tarihi ve toplam prim günü, e-Devlet’te SGK’nın “4a Hizmet Dökümü” hizmetinde görünür. Dökümde her işyeri için gün sayısı ve kazanç ay ay listelenir. Toplam gün sayısını hesaplayıcıya yazarken, aynı ay içinde birden fazla işyerinde çalışılmışsa günlerin ayda 30’u aşamayacağını, kısmi süreli çalışmalarda eksik gün bildirildiğini ve geriye dönük yapılan bildirimlerin dökümde gecikmeli görünebileceğini hesaba katmak gerekir.</p>
-<p>Dökümde göremediğiniz bir çalışma varsa iki ihtimal vardır. İşveren hiç bildirim yapmamış olabilir; ya da eksik gün veya düşük ücretle bildirim yapılmıştır. Her iki durumda da çalışmanın kayda geçirilmesi için işverene karşı <a href="hizmet-tespit-davasi.html">hizmet tespit davası</a> açılabilir. Bu davada hak düşürücü süre, hizmetin geçtiği yılın sonundan itibaren beş yıldır ve kaçırıldığında o yıl için çalışma kanıtlansa bile kayda geçirilemez.</p>
+<p>Dökümde göremediğiniz bir çalışma varsa iki ihtimal vardır. İşveren hiç bildirim yapmamış olabilir; ya da eksik gün veya düşük ücretle bildirim yapılmıştır. Her iki durumda da çalışmanın kayda geçirilmesi için işverene karşı <a href="hizmet-tespit-davasi.html">hizmet tespit davası</a> açılabilir. Bu davada kural olarak hizmetin geçtiği yılın sonundan itibaren beş yıllık hak düşürücü süre uygulanır. Ancak Kuruma işe giriş bildirgesi ya da dönem bordrosu verilmişse, çalışma Kurumca tespit edilmişse veya çalışma kesintisiz sürmüşse süre işlemez ya da farklı başlar; beş yıl geçtiği düşünülerek dosya incelenmeden haktan vazgeçilmemelidir.</p>
 <h2 id="b7">Eksik günler nasıl tamamlanır?</h2>
 <ul><li>Yeniden sigortalı çalışmak: en doğal yol; her tam ay 30 gün olarak eklenir.</li><li>İsteğe bağlı sigorta: zorunlu sigortalı olmayanlar SGK’ya başvurarak kendi primlerini ödeyebilir; ödenen her ay prim gününe eklenir.</li><li>Askerlik borçlanması: erkek sigortalılar, er veya erbaş olarak yaptıkları askerlik süresini borçlanabilir.</li><li>Doğum borçlanması: kadın sigortalılar, şartları varsa doğumdan sonraki süreleri her çocuk için kanundaki sınırlar içinde borçlanabilir.</li><li>Yurt dışı borçlanması: yurt dışında geçen çalışma ve ev kadınlığı süreleri 3201 sayılı Kanuna göre borçlanılabilir.</li><li>Hizmet tespit davası: çalışılıp bildirilmemiş günler için mahkeme kararıyla kayıt.</li></ul>
 <p>Borçlanma, prim gününü artırırken bazı durumlarda ilk giriş tarihini de geriye çekerek bağlı olunan grubu değiştirebilir. Örneğin ilk girişi 2001 olan bir sigortalının girişten önceki askerlik süresini borçlanması, başlangıcı 1999 öncesine çekerek EYT kapsamına girmesine yol açabilir. Bu nedenle borçlanma yapmadan önce sonucun SGK ile hesaplatılması önerilir.</p>
